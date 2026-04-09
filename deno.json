@@ -4,7 +4,8 @@
   "tasks": {
     "dev": "deno run --watch main.ts",
     "compile": "deno compile --output zipsa main.ts",
-    "install": "deno install --global --name zipsa main.ts"
+    "install": "deno install --global --name zipsa main.ts",
+    "install:bin": "deno compile --output zipsa main.ts && sudo cp zipsa /usr/local/bin/zipsa && rm zipsa"
   },
   "imports": {
     "@optique/core": "jsr:@optique/core@^0.10.7",
