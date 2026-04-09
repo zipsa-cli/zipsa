@@ -2,14 +2,16 @@
   "name": "zipsa",
   "exports": "./main.ts",
   "tasks": {
-    "dev": "deno run --watch main.ts",
-    "compile": "deno compile --output zipsa main.ts",
-    "install": "deno install --global --name zipsa main.ts",
-    "install:bin": "deno compile --output zipsa main.ts && sudo cp zipsa /usr/local/bin/zipsa && rm zipsa"
+    "dev": "deno run --allow-env --allow-read --allow-write --allow-run --watch main.ts",
+    "test": "deno test --allow-env --allow-read --allow-write --allow-run",
+    "compile": "deno compile --allow-env --allow-read --allow-write --allow-run --output zipsa main.ts",
+    "install": "deno install --global --name zipsa --allow-env --allow-read --allow-write --allow-run main.ts",
+    "install:bin": "deno compile --allow-env --allow-read --allow-write --allow-run --output zipsa main.ts && sudo cp zipsa /usr/local/bin/zipsa && rm zipsa"
   },
   "imports": {
     "@optique/core": "jsr:@optique/core@^0.10.7",
     "@optique/run": "jsr:@optique/run@^0.10.7",
-    "@std/assert": "jsr:@std/assert@1"
+    "@std/assert": "jsr:@std/assert@1",
+    "@std/yaml": "jsr:@std/yaml@^1.0.12"
   }
 }
