@@ -12,7 +12,7 @@ Deno.test("defaultConfig has standard targets and empty plugins", () => {
   const config = defaultConfig();
   assertEquals(Object.keys(config.targets).length, 3);
   assertEquals(config.targets.claude, "~/.claude/plugins");
-  assertEquals(config.targets.codex, "~/.codex/plugins");
+  assertEquals(config.targets.codex, "~/.agents/skills");
   assertEquals(config.targets.cursor, "~/.cursor/plugins");
   assertEquals(Object.keys(config.plugins).length, 0);
 });
@@ -47,6 +47,46 @@ Deno.test("loadConfig throws when file not found", async () => {
     Error,
     "zipsa is not initialized",
   );
+});
+
+Deno.test("loadConfig migrates legacy codex target", async () => {
+  const tmpDir = await Deno.makeTempDir();
+  const tmpFile = `${tmpDir}/zipsa.yaml`;
+
+  await Deno.writeTextFile(
+    tmpFile,
+    [
+      "targets:",
+      "  codex: ~/.codex/plugins",
+      "plugins: {}",
+      "",
+    ].join("\n"),
+  );
+
+  const loaded = await loadConfig(tmpFile);
+  assertEquals(loaded.targets.codex, "~/.agents/skills");
+
+  await Deno.remove(tmpDir, { recursive: true });
+});
+
+Deno.test("loadConfig migrates interim codex target", async () => {
+  const tmpDir = await Deno.makeTempDir();
+  const tmpFile = `${tmpDir}/zipsa.yaml`;
+
+  await Deno.writeTextFile(
+    tmpFile,
+    [
+      "targets:",
+      "  codex: ~/plugins",
+      "plugins: {}",
+      "",
+    ].join("\n"),
+  );
+
+  const loaded = await loadConfig(tmpFile);
+  assertEquals(loaded.targets.codex, "~/.agents/skills");
+
+  await Deno.remove(tmpDir, { recursive: true });
 });
 
 Deno.test("addPlugin adds entry to config", () => {

@@ -2,11 +2,22 @@ import { parse, stringify } from "@std/yaml";
 import { configFile } from "./paths.ts";
 import type { PluginEntry, ZipsaConfig } from "./types.ts";
 
+function normalizeTargets(targets: Record<string, string> = {}): Record<string, string> {
+  const normalized = { ...targets };
+
+  // Codex native skill discovery reads ~/.agents/skills via symlinks.
+  if (normalized.codex === "~/.codex/plugins" || normalized.codex === "~/plugins") {
+    normalized.codex = "~/.agents/skills";
+  }
+
+  return normalized;
+}
+
 export function defaultConfig(): ZipsaConfig {
   return {
     targets: {
       claude: "~/.claude/plugins",
-      codex: "~/.codex/plugins",
+      codex: "~/.agents/skills",
       cursor: "~/.cursor/plugins",
     },
     plugins: {},
@@ -20,7 +31,7 @@ export async function loadConfig(
     const text = await Deno.readTextFile(path);
     const data = parse(text) as ZipsaConfig;
     return {
-      targets: data.targets ?? {},
+      targets: normalizeTargets(data.targets),
       plugins: data.plugins ?? {},
     };
   } catch (error) {

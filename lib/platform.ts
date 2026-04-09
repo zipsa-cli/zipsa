@@ -120,7 +120,7 @@ export async function generateCodexMarketplace(
       name,
       source: {
         source: "local",
-        path: `./.codex/plugins/${name}`,
+        path: `./plugins/${name}`,
       },
       policy: {
         installation: "AVAILABLE",
@@ -158,10 +158,6 @@ export async function runPostApplyHooks(config: ZipsaConfig): Promise<void> {
   );
   if (activeTargets.has("claude")) {
     await generateClaudeMarketplace(config);
-  }
-  if (activeTargets.has("codex")) {
-    await generateCodexMarketplace(config);
-    return;
   }
 
   await removeFileIfExists(codexMarketplaceFile());

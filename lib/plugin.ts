@@ -62,8 +62,9 @@ export async function installPlugin(
 }
 
 export async function applyPlugin(resolved: ResolvedPlugin): Promise<void> {
-  for (const [_target, targetPath] of Object.entries(resolved.resolvedTargetPaths)) {
-    await createSymlink(resolved.pluginDir, targetPath, resolved.name);
+  for (const [target, targetPath] of Object.entries(resolved.resolvedTargetPaths)) {
+    const source = target === "codex" ? `${resolved.pluginDir}/skills` : resolved.pluginDir;
+    await createSymlink(source, targetPath, resolved.name);
   }
 }
 

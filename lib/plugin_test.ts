@@ -44,14 +44,15 @@ Deno.test("applyPlugin creates symlinks to targets", async () => {
   const sourceDir = await Deno.makeTempDir();
   const targetDir = await Deno.makeTempDir();
 
-  await Deno.writeTextFile(`${sourceDir}/test.txt`, "hello");
+  await Deno.mkdir(`${sourceDir}/skills`, { recursive: true });
+  await Deno.writeTextFile(`${sourceDir}/skills/test.txt`, "hello");
 
   await applyPlugin({
     name: "my-plugin",
     source: "https://example.com/my-plugin",
     sourceType: "remote",
     pluginDir: sourceDir,
-    resolvedTargetPaths: { claude: targetDir },
+    resolvedTargetPaths: { codex: targetDir },
   });
 
   assertEquals(await checkSymlink(targetDir, "my-plugin"), true);

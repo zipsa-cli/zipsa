@@ -98,7 +98,7 @@ Deno.test("generateCodexMarketplace writes marketplace.json for codex-targeted p
   assertEquals(manifest.plugins[0].name, "plugin-a");
   assertEquals(manifest.plugins[0].source, {
     source: "local",
-    path: "./.codex/plugins/plugin-a",
+    path: "./plugins/plugin-a",
   });
   assertEquals(manifest.plugins[0].policy, {
     installation: "AVAILABLE",
