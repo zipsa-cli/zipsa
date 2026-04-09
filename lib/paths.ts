@@ -43,6 +43,14 @@ export function pluginDir(name: string): string {
   return `${pluginsDir()}/${name}`;
 }
 
+export function codexMarketplaceDir(): string {
+  return `${home()}/.agents/plugins`;
+}
+
+export function codexMarketplaceFile(): string {
+  return `${codexMarketplaceDir()}/marketplace.json`;
+}
+
 export function resolveSourceType(source: string): SourceType {
   return source.startsWith("https://") ? "remote" : "local";
 }

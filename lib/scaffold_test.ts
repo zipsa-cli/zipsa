@@ -8,10 +8,17 @@ Deno.test("scaffoldPlugin creates plugin directory structure", async () => {
 
   const dir = `${tmpDir}/test-plugin`;
 
-  const pluginJson = JSON.parse(
+  const claudePluginJson = JSON.parse(
     await Deno.readTextFile(`${dir}/.claude-plugin/plugin.json`),
   );
-  assertEquals(pluginJson, { name: "test-plugin" });
+  assertEquals(claudePluginJson, { name: "test-plugin" });
+
+  const codexPluginJson = JSON.parse(
+    await Deno.readTextFile(`${dir}/.codex-plugin/plugin.json`),
+  );
+  assertEquals(codexPluginJson.name, "test-plugin");
+  assertEquals(codexPluginJson.skills, "./skills/");
+  assertEquals(codexPluginJson.interface.category, "Productivity");
 
   const readme = await Deno.readTextFile(`${dir}/README.md`);
   assertEquals(readme, "# test-plugin\n");

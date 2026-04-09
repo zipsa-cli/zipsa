@@ -1,5 +1,7 @@
 import { assertEquals } from "@std/assert";
 import {
+  codexMarketplaceDir,
+  codexMarketplaceFile,
   derivePluginName,
   expandHome,
   pluginDir,
@@ -63,4 +65,14 @@ Deno.test("pluginsDir returns correct path", () => {
 Deno.test("pluginDir returns correct path", () => {
   const home = Deno.env.get("HOME")!;
   assertEquals(pluginDir("superpowers"), `${home}/.zipsa/plugins/superpowers`);
+});
+
+Deno.test("codexMarketplaceDir returns correct path", () => {
+  const home = Deno.env.get("HOME")!;
+  assertEquals(codexMarketplaceDir(), `${home}/.agents/plugins`);
+});
+
+Deno.test("codexMarketplaceFile returns correct path", () => {
+  const home = Deno.env.get("HOME")!;
+  assertEquals(codexMarketplaceFile(), `${home}/.agents/plugins/marketplace.json`);
 });
