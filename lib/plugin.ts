@@ -84,14 +84,24 @@ export function inferPluginFromCwd(config: ZipsaConfig): { name: string; entry: 
   const cwd = Deno.cwd();
   const base = pluginsDir();
 
-  if (!cwd.startsWith(base)) return null;
+  // Direct match: cwd is inside ~/.zipsa/plugins/<name>
+  if (cwd.startsWith(base)) {
+    const relative = cwd.slice(base.length + 1);
+    const name = relative.split("/")[0];
+    if (name && config.plugins[name]) {
+      return { name, entry: config.plugins[name] };
+    }
+  }
 
-  const relative = cwd.slice(base.length + 1);
-  const name = relative.split("/")[0];
-  if (!name) return null;
+  // Symlink match: cwd is the real local path registered as a plugin source
+  for (const [name, entry] of Object.entries(config.plugins)) {
+    if (resolveSourceType(entry.source) === "local") {
+      const pluginPath = expandHome(entry.source);
+      if (cwd === pluginPath || cwd.startsWith(pluginPath + "/")) {
+        return { name, entry };
+      }
+    }
+  }
 
-  const entry = config.plugins[name];
-  if (!entry) return null;
-
-  return { name, entry };
+  return null;
 }
