@@ -43,6 +43,18 @@ export function pluginDir(name: string): string {
   return `${pluginsDir()}/${name}`;
 }
 
+export function claudeCacheBaseDir(): string {
+  return `${home()}/.claude/plugins/cache/zipsa`;
+}
+
+export function claudeCachePluginDir(name: string, version: string): string {
+  return `${claudeCacheBaseDir()}/${name}/${version}`;
+}
+
+export function claudeInstalledPluginsFile(): string {
+  return `${home()}/.claude/plugins/installed_plugins.json`;
+}
+
 export function codexMarketplaceDir(): string {
   return `${home()}/.agents/plugins`;
 }
