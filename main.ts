@@ -7,6 +7,8 @@ import { runSetup } from "./commands/setup.ts";
 import { runInit } from "./commands/init.ts";
 import { runInstall } from "./commands/install.ts";
 import { runApply } from "./commands/apply.ts";
+import { runSync } from "./commands/sync.ts";
+import { runRemove } from "./commands/remove.ts";
 
 const program = defineProgram({
   parser,
@@ -36,10 +38,10 @@ switch (result.type) {
     await runApply({ all: result.all, target: result.target });
     break;
   case "sync":
-    console.log(`sync: not implemented yet (name: ${result.name})`);
+    await runSync(result.name);
     break;
   case "remove":
-    console.log(`remove: not implemented yet (name: ${result.name})`);
+    await runRemove(result.name);
     break;
   case "status":
     console.log("status: not implemented yet");
