@@ -1,4 +1,5 @@
 import { loadConfig } from "../lib/config.ts";
+import { runPostApplyHooks } from "../lib/platform.ts";
 import { applyPlugin, inferPluginFromCwd, resolvePlugin } from "../lib/plugin.ts";
 
 export async function runApply(options: {
@@ -20,6 +21,7 @@ export async function runApply(options: {
       await applyPlugin(resolved);
       console.log(`Applied ${name}`);
     }
+    await runPostApplyHooks(config);
     console.log(`Applied ${names.length} plugin(s).`);
     return;
   }
@@ -35,6 +37,7 @@ export async function runApply(options: {
 
     const resolved = resolvePlugin(found.name, found.entry, config);
     await applyPlugin(resolved);
+    await runPostApplyHooks(config);
     console.log(`Applied ${found.name}`);
     return;
   }
