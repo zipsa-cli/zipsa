@@ -1,6 +1,6 @@
 import { addPlugin, loadConfig, saveConfig } from "./config.ts";
 import { gitClone } from "./git.ts";
-import { derivePluginName, expandHome, pluginDir, pluginsDir, resolveSourceType } from "./paths.ts";
+import { derivePluginName, expandHome, normalizeLocalPath, pluginDir, pluginsDir, resolveSourceType } from "./paths.ts";
 import { createSymlink, removeSymlink } from "./symlink.ts";
 import type { PluginEntry, ResolvedPlugin, ZipsaConfig } from "./types.ts";
 
@@ -39,13 +39,15 @@ export async function installPlugin(
   if (sourceType === "remote") {
     await gitClone(source, dest);
   } else {
-    const expandedSource = expandHome(source);
+    const normalizedSource = normalizeLocalPath(source);
+    const expandedSource = expandHome(normalizedSource);
     try {
       await Deno.stat(expandedSource);
     } catch {
-      throw new Error(`Error: Local path does not exist: ${source}`);
+      throw new Error(`Error: Local path does not exist: ${normalizedSource}`);
     }
     await Deno.symlink(expandedSource, dest);
+    source = normalizedSource;
   }
 
   const allTargets = Object.keys(config.targets);

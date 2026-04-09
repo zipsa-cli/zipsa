@@ -13,6 +13,20 @@ export function expandHome(path: string): string {
   return path;
 }
 
+export function contractHome(path: string): string {
+  const h = home();
+  if (path.startsWith(h + "/")) {
+    return "~" + path.slice(h.length);
+  }
+  return path;
+}
+
+export function normalizeLocalPath(path: string): string {
+  const expanded = expandHome(path);
+  const resolved = expanded.startsWith("/") ? expanded : Deno.cwd() + "/" + expanded;
+  return contractHome(resolved);
+}
+
 export function configDir(): string {
   return `${home()}/.config/zipsa`;
 }
