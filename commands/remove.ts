@@ -1,5 +1,6 @@
 import { loadConfig, removePlugin, saveConfig } from "../lib/config.ts";
 import { expandHome, pluginDir, resolveSourceType } from "../lib/paths.ts";
+import { runPostApplyHooks } from "../lib/platform.ts";
 import { unapplyPlugin } from "../lib/plugin.ts";
 
 export async function runRemove(name: string): Promise<void> {
@@ -34,6 +35,7 @@ export async function runRemove(name: string): Promise<void> {
   // Remove from config
   const updated = removePlugin(config, name);
   await saveConfig(updated);
+  await runPostApplyHooks(updated);
 
   console.log(`Removed plugin '${name}'`);
   for (const target of entry.targets) {
