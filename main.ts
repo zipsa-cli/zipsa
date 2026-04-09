@@ -5,6 +5,8 @@ import { run } from "@optique/run";
 import { parser } from "./cli.ts";
 import { runSetup } from "./commands/setup.ts";
 import { runInit } from "./commands/init.ts";
+import { runInstall } from "./commands/install.ts";
+import { runApply } from "./commands/apply.ts";
 
 const program = defineProgram({
   parser,
@@ -28,10 +30,10 @@ switch (result.type) {
     await runInit(result.name);
     break;
   case "install":
-    console.log(`install: not implemented yet (source: ${result.source})`);
+    await runInstall(result.source);
     break;
   case "apply":
-    console.log(`apply: not implemented yet (target: ${result.target}, all: ${result.all})`);
+    await runApply({ all: result.all, target: result.target });
     break;
   case "sync":
     console.log(`sync: not implemented yet (name: ${result.name})`);
