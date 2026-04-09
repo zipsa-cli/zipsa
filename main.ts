@@ -1,47 +1,17 @@
-import { object, or } from "@optique/core/constructs";
 import { message } from "@optique/core/message";
-import { withDefault } from "@optique/core/modifiers";
-import { argument, command, constant, option } from "@optique/core/primitives";
 import { defineProgram } from "@optique/core/program";
-import { string } from "@optique/core/valueparser";
-import { run, print } from "@optique/run";
+import { run } from "@optique/run";
 
-const greetCommand = command(
-  "greet",
-  object({
-    type: constant("greet" as const),
-    name: argument(string({ metavar: "NAME" }), {
-      description: message`Name of the person to greet`,
-    }),
-    greeting: withDefault(
-      option("-g", "--greeting", string(), {
-        description: message`Custom greeting message`,
-      }),
-      "Hello",
-    ),
-  }),
-  { description: message`Greet someone by name` },
-);
-
-const infoCommand = command(
-  "info",
-  object({
-    type: constant("info" as const),
-    verbose: option("-v", "--verbose", {
-      description: message`Show detailed information`,
-    }),
-  }),
-  { description: message`Show application information` },
-);
-
-const parser = or(greetCommand, infoCommand);
+import { parser } from "./cli.ts";
+import { runSetup } from "./commands/setup.ts";
+import { runInit } from "./commands/init.ts";
 
 const program = defineProgram({
   parser,
   metadata: {
     name: "zipsa",
     version: "0.1.0",
-    brief: message`A helpful CLI assistant`,
+    brief: message`AI agent plugin manager`,
   },
 });
 
@@ -51,15 +21,31 @@ const result = run(program, {
 });
 
 switch (result.type) {
-  case "greet":
-    print(message`${result.greeting}, ${result.name}!`);
+  case "setup":
+    await runSetup();
     break;
-  case "info":
-    print(message`zipsa v0.1.0`);
-    if (result.verbose) {
-      print(message`Runtime: Deno ${Deno.version.deno}`);
-      print(message`TypeScript: ${Deno.version.typescript}`);
-      print(message`V8: ${Deno.version.v8}`);
-    }
+  case "init":
+    await runInit(result.name);
+    break;
+  case "install":
+    console.log(`install: not implemented yet (source: ${result.source})`);
+    break;
+  case "apply":
+    console.log(`apply: not implemented yet (target: ${result.target}, all: ${result.all})`);
+    break;
+  case "sync":
+    console.log(`sync: not implemented yet (name: ${result.name})`);
+    break;
+  case "remove":
+    console.log(`remove: not implemented yet (name: ${result.name})`);
+    break;
+  case "status":
+    console.log("status: not implemented yet");
+    break;
+  case "diff":
+    console.log(`diff: not implemented yet (name: ${result.name})`);
+    break;
+  case "list":
+    console.log("list: not implemented yet");
     break;
 }
