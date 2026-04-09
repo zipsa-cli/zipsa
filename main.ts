@@ -9,6 +9,9 @@ import { runInstall } from "./commands/install.ts";
 import { runApply } from "./commands/apply.ts";
 import { runSync } from "./commands/sync.ts";
 import { runRemove } from "./commands/remove.ts";
+import { runStatus } from "./commands/status.ts";
+import { runDiff } from "./commands/diff.ts";
+import { runList } from "./commands/list.ts";
 
 const program = defineProgram({
   parser,
@@ -44,12 +47,12 @@ switch (result.type) {
     await runRemove(result.name);
     break;
   case "status":
-    console.log("status: not implemented yet");
+    await runStatus();
     break;
   case "diff":
-    console.log(`diff: not implemented yet (name: ${result.name})`);
+    await runDiff(result.name);
     break;
   case "list":
-    console.log("list: not implemented yet");
+    await runList();
     break;
 }
