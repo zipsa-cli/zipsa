@@ -2,6 +2,8 @@
 
 A plugin manager for AI coding agents. Short iteration loops for local plugin development and version-controlled plugin management across Claude, Codex, and Cursor.
 
+The name comes from the Korean word "집사", a butler or caretaker: a tool that quietly manages your agent plugins for you.
+
 ## Why
 
 AI agent plugins (skills, commands, agents) are just files — but there's no `npm` or `brew` for them. You end up manually copying directories, losing track of versions, and context-switching between platforms.
